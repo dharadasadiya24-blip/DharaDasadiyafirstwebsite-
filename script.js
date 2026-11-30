@@ -1,104 +1,84 @@
-```javascript
-// ===================================
-// GREENCHARGE - MAIN JAVASCRIPT
-// ===================================
+// ===============================
+// GREENCHARGE STATION DATA
+// ===============================
 
-// Charging Stations
 const stations = [
     {
         id: 1,
-        name: "GreenCharge Ahmedabad",
-        city: "Ahmedabad",
-        address: "SG Highway, Ahmedabad",
-        charger: "Fast Charging",
+        name: "GreenCharge - SG Highway",
+        area: "SG Highway, Ahmedabad",
+        lat: 23.0396,
+        lng: 72.5102,
+        ports: 4,
         power: "60 kW",
-        price: "₹18 / kWh",
-        lat: 23.0395,
-        lng: 72.5293
+        price: 18,
+        status: "Available"
     },
     {
         id: 2,
-        name: "GreenCharge Rajkot",
-        city: "Rajkot",
-        address: "Kalawad Road, Rajkot",
-        charger: "Fast Charging",
-        power: "50 kW",
-        price: "₹17 / kWh",
-        lat: 22.3039,
-        lng: 70.8022
+        name: "GreenCharge - Navrangpura",
+        area: "Navrangpura, Ahmedabad",
+        lat: 23.0395,
+        lng: 72.5600,
+        ports: 3,
+        power: "30 kW",
+        price: 16,
+        status: "Available"
     },
     {
         id: 3,
-        name: "GreenCharge Surat",
-        city: "Surat",
-        address: "Adajan, Surat",
-        charger: "Fast Charging",
-        power: "60 kW",
-        price: "₹18 / kWh",
-        lat: 21.1702,
-        lng: 72.8311
+        name: "GreenCharge - Maninagar",
+        area: "Maninagar, Ahmedabad",
+        lat: 22.9975,
+        lng: 72.6020,
+        ports: 2,
+        power: "30 kW",
+        price: 15,
+        status: "Available"
     },
     {
         id: 4,
-        name: "GreenCharge Vadodara",
-        city: "Vadodara",
-        address: "Alkapuri, Vadodara",
-        charger: "Normal Charging",
-        power: "30 kW",
-        price: "₹16 / kWh",
-        lat: 22.3072,
-        lng: 73.1812
+        name: "GreenCharge - Satellite",
+        area: "Satellite, Ahmedabad",
+        lat: 23.0258,
+        lng: 72.5101,
+        ports: 4,
+        power: "60 kW",
+        price: 18,
+        status: "Available"
     },
     {
         id: 5,
-        name: "GreenCharge Jamnagar",
-        city: "Jamnagar",
-        address: "Patel Colony, Jamnagar",
-        charger: "Fast Charging",
+        name: "GreenCharge - Gandhinagar",
+        area: "Sector 21, Gandhinagar",
+        lat: 23.2167,
+        lng: 72.6369,
+        ports: 3,
         power: "50 kW",
-        price: "₹17 / kWh",
-        lat: 22.4707,
-        lng: 70.0577
+        price: 17,
+        status: "Available"
     },
     {
         id: 6,
-        name: "GreenCharge Bhuj",
-        city: "Bhuj",
-        address: "Airport Road, Bhuj",
-        charger: "Normal Charging",
+        name: "GreenCharge - Bopal",
+        area: "Bopal, Ahmedabad",
+        lat: 23.0390,
+        lng: 72.4650,
+        ports: 2,
         power: "30 kW",
-        price: "₹16 / kWh",
-        lat: 23.2419,
-        lng: 69.6669
-    },
-    {
-        id: 7,
-        name: "GreenCharge Surendranagar",
-        city: "Surendranagar",
-        address: "Wadhwan Road, Surendranagar",
-        charger: "Fast Charging",
-        power: "50 kW",
-        price: "₹17 / kWh",
-        lat: 22.7271,
-        lng: 71.6486
-    },
-    {
-        id: 8,
-        name: "GreenCharge Hyderabad",
-        city: "Hyderabad",
-        address: "Hitech City, Hyderabad",
-        charger: "Fast Charging",
-        power: "60 kW",
-        price: "₹18 / kWh",
-        lat: 17.4435,
-        lng: 78.3772
+        price: 15,
+        status: "Available"
     }
 ];
 
-// Local Storage
+
+// ===============================
+// LOCAL STORAGE
+// ===============================
+
 function getData(key) {
     try {
-        return JSON.parse(localStorage.getItem(key)) || [];
+        return JSON.parse(localStorage.getItem(key) || "[]");
     } catch (error) {
         return [];
     }
@@ -108,318 +88,501 @@ function saveData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
 
-// ===================================
-// DISPLAY STATIONS
-// ===================================
 
-function displayStations(list = stations) {
-    const container = document.getElementById("stationList");
+// ===============================
+// STATION LIST
+// ===============================
 
-    if (!container) return;
+function renderStations(filter = "") {
 
-    if (list.length === 0) {
-        container.innerHTML = "<p>No stations found.</p>";
-        return;
-    }
+    const list = document.getElementById("stationList");
+    const select = document.getElementById("bookStation");
 
-    container.innerHTML = list.map(station => `
+    if (!list || !select) return;
+
+    const filteredStations = stations.filter(station => {
+
+        return (
+            station.name + " " + station.area
+        ).toLowerCase().includes(filter.toLowerCase());
+
+    });
+
+    list.innerHTML = filteredStations.map(station => `
+
         <div class="station-card">
-            <h3><i class="fas fa-charging-station"></i> ${station.name}</h3>
-            <p><b>City:</b> ${station.city}</p>
-            <p><b>Address:</b> ${station.address}</p>
-            <p><b>Charger:</b> ${station.charger}</p>
-            <p><b>Power:</b> ${station.power}</p>
-            <p><b>Price:</b> ${station.price}</p>
 
-            <button onclick="selectStation(${station.id})">
+            <span class="tag">${station.status}</span>
+
+            <h3>${station.name}</h3>
+
+            <p>📍 ${station.area}</p>
+
+            <p>⚡ Power: ${station.power}</p>
+
+            <p>🔌 Ports: ${station.ports}</p>
+
+            <p>💰 ₹${station.price} / kWh</p>
+
+            <button
+                class="btn"
+                onclick="chooseStation(${station.id})">
+
                 Book This Station
+
             </button>
 
-            <button onclick="showOnMap(${station.id})">
-                View Map
-            </button>
         </div>
+
     `).join("");
 
-    updateDashboard();
-}
-
-// ===================================
-// SEARCH STATIONS
-// ===================================
-
-function searchStations() {
-    const search = document.getElementById("citySearch").value
-        .trim()
-        .toLowerCase();
-
-    const filtered = stations.filter(station =>
-        station.city.toLowerCase().includes(search) ||
-        station.name.toLowerCase().includes(search) ||
-        station.address.toLowerCase().includes(search)
-    );
-
-    displayStations(filtered);
-
-    if (filtered.length > 0) {
-        showOnMap(filtered[0].id);
-    }
-}
-
-// ===================================
-// MAP USING LEAFLET
-// ===================================
-
-let map;
-let markers = {};
-
-function initializeMap() {
-    if (!document.getElementById("map") || typeof L === "undefined") {
-        return;
+    if (filteredStations.length === 0) {
+        list.innerHTML = "<p>No stations found.</p>";
     }
 
-    map = L.map("map").setView([22.9734, 72.5714], 6);
+    select.innerHTML = stations.map(station => `
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors"
-    }).addTo(map);
+        <option value="${station.id}">
+            ${station.name}
+        </option>
 
-    stations.forEach(station => {
-        const marker = L.marker([station.lat, station.lng]).addTo(map);
+    `).join("");
 
-        marker.bindPopup(`
-            <b>${station.name}</b><br>
-            ${station.address}<br>
-            ${station.charger}<br>
-            ${station.price}
-        `);
-
-        markers[station.id] = marker;
-    });
+    document.getElementById("stationCount").textContent =
+        stations.length;
 }
 
-function showOnMap(id) {
-    const station = stations.find(item => item.id === id);
 
-    if (!station || !map) return;
+// ===============================
+// SELECT STATION
+// ===============================
 
-    map.setView([station.lat, station.lng], 15);
+function chooseStation(id) {
 
-    if (markers[id]) {
-        markers[id].openPopup();
-    }
-
-    document.getElementById("map").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-// ===================================
-// LIVE USER LOCATION
-// ===================================
-
-function showMyLocation() {
-    if (!navigator.geolocation) {
-        alert("Your browser does not support location.");
-        return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-        position => {
-            const lat = position.coords.latitude;
-            const lng = position.coords.longitude;
-
-            if (!map) return;
-
-            map.setView([lat, lng], 14);
-
-            L.marker([lat, lng])
-                .addTo(map)
-                .bindPopup("Your Current Location")
-                .openPopup();
-        },
-        () => alert("Unable to access your location. Please allow location permission.")
-    );
-}
-
-// ===================================
-// BOOKING STATION DROPDOWN
-// ===================================
-
-function loadBookingStations(city = "") {
-    const select = document.getElementById("bookingStation");
-
-    if (!select) return;
-
-    const filtered = city
-        ? stations.filter(s => s.city.toLowerCase() === city.toLowerCase())
-        : stations;
-
-    select.innerHTML = '<option value="">Select Station</option>';
-
-    filtered.forEach(station => {
-        const option = document.createElement("option");
-        option.value = station.id;
-        option.textContent = station.name;
-        select.appendChild(option);
-    });
-}
-
-function selectStation(id) {
-    const station = stations.find(s => s.id === id);
-
-    if (!station) return;
-
-    document.getElementById("bookingCity").value = station.city;
-    loadBookingStations(station.city);
-    document.getElementById("bookingStation").value = station.id;
+    document.getElementById("bookStation").value = id;
 
     document.getElementById("booking").scrollIntoView({
         behavior: "smooth"
     });
+
 }
 
-// ===================================
-// BOOKING FORM
-// ===================================
 
-const bookingForm = document.getElementById("bookingForm");
+// ===============================
+// SEARCH STATIONS
+// ===============================
 
-if (bookingForm) {
-    bookingForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+document.getElementById("stationSearch")
+.addEventListener("input", function () {
 
-        const booking = {
-            id: Date.now(),
-            name: document.getElementById("customerName").value.trim(),
-            phone: document.getElementById("customerPhone").value.trim(),
-            city: document.getElementById("bookingCity").value,
-            stationId: Number(document.getElementById("bookingStation").value),
-            date: document.getElementById("bookingDate").value,
-            time: document.getElementById("bookingTime").value,
-            vehicle: document.getElementById("vehicleType").value,
-            status: "Confirmed",
-            createdAt: new Date().toISOString()
-        };
+    renderStations(this.value);
 
-        if (!/^[0-9]{10}$/.test(booking.phone)) {
-            alert("Please enter a valid 10-digit mobile number.");
-            return;
-        }
+});
 
-        const allBookings = getData("greenchargeBookings");
 
-        allBookings.push(booking);
+// ===============================
+// MAP
+// ===============================
 
-        saveData("greenchargeBookings", allBookings);
+let map;
 
-        document.getElementById("bookingMessage").innerHTML =
-            "✅ Booking submitted successfully! Booking ID: " + booking.id;
+function initMap() {
 
-        bookingForm.reset();
-        loadBookingStations();
-        updateDashboard();
-    });
-}
+    const mapElement = document.getElementById("map");
 
-// ===================================
-// CUSTOMER REVIEWS
-// ===================================
+    if (!mapElement) return;
 
-function displayReviews() {
-    const container = document.getElementById("reviewList");
+    if (typeof L === "undefined") {
 
-    if (!container) return;
+        mapElement.innerHTML =
+            "Map load nahi hua. Internet connection check karein.";
 
-    const reviews = getData("greenchargeReviews");
-
-    if (reviews.length === 0) {
-        container.innerHTML = "<p>No reviews yet. Be the first to review!</p>";
         return;
     }
 
-    container.innerHTML = reviews.slice().reverse().map(review => `
-        <div class="review-card">
-            <h3>${escapeHTML(review.name)}</h3>
-            <div class="rating">${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}</div>
-            <p>${escapeHTML(review.text)}</p>
-            <small>${new Date(review.date).toLocaleDateString()}</small>
-        </div>
-    `).join("");
-}
+    map = L.map("map").setView(
+        [23.05, 72.56],
+        11
+    );
 
-const reviewForm = document.getElementById("reviewForm");
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
 
-if (reviewForm) {
-    reviewForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+            attribution:
+            '&copy; OpenStreetMap contributors'
 
-        const review = {
-            id: Date.now(),
-            name: document.getElementById("reviewName").value.trim(),
-            rating: Number(document.getElementById("reviewRating").value),
-            text: document.getElementById("reviewText").value.trim(),
-            date: new Date().toISOString()
-        };
-
-        if (!review.name || !review.text ||
-            review.rating < 1 || review.rating > 5) {
-            alert("Please fill all review details.");
-            return;
         }
+    ).addTo(map);
 
-        const reviews = getData("greenchargeReviews");
+    stations.forEach(station => {
 
-        reviews.push(review);
+        L.marker([
+            station.lat,
+            station.lng
+        ])
 
-        saveData("greenchargeReviews", reviews);
+        .addTo(map)
 
-        alert("Thank you! Your review has been submitted.");
+        .bindPopup(`
 
-        reviewForm.reset();
-        displayReviews();
-        updateDashboard();
+            <h3>${station.name}</h3>
+
+            <p>${station.area}</p>
+
+            <p>${station.power}</p>
+
+            <p>₹${station.price}/kWh</p>
+
+        `);
+
     });
+
+    setTimeout(() => {
+        map.invalidateSize();
+    }, 300);
+
 }
 
-// ===================================
-// HTML SECURITY
-// ===================================
+
+// ===============================
+// BOOKING
+// ===============================
+
+let pendingBooking = null;
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("bookName").value;
+
+    const email =
+        document.getElementById("bookEmail").value;
+
+    const stationId =
+        Number(document.getElementById("bookStation").value);
+
+    const date =
+        document.getElementById("bookDate").value;
+
+    const duration =
+        Number(document.getElementById("bookDuration").value);
+
+    const station =
+        stations.find(s => s.id === stationId);
+
+    if (!station) {
+        alert("Please select a station.");
+        return;
+    }
+
+    if (new Date(date) <= new Date()) {
+        document.getElementById("bookingMessage").textContent =
+            "Please select a future date and time.";
+
+        return;
+    }
+
+    const amount =
+        station.price * 25 * duration;
+
+    pendingBooking = {
+
+        id: Date.now(),
+
+        name: name,
+
+        email: email,
+
+        station: station.name,
+
+        stationId: station.id,
+
+        date: date,
+
+        duration: duration,
+
+        amount: amount,
+
+        status: "Payment Pending",
+
+        createdAt: new Date().toISOString()
+
+    };
+
+    document.getElementById("paymentSummary").textContent =
+
+        station.name +
+        " | " +
+        duration +
+        " Hour(s) | Total ₹" +
+        amount;
+
+    document.getElementById("paymentModal")
+    .classList.remove("hidden");
+
+});
+
+
+// ===============================
+// PAYMENT
+// ===============================
+
+document.getElementById("paymentForm")
+.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    if (!pendingBooking) return;
+
+    const method =
+        document.getElementById("paymentMethod").value;
+
+    const reference =
+        document.getElementById("paymentReference").value;
+
+    if (!reference.trim()) {
+
+        alert("Please enter payment reference.");
+
+        return;
+    }
+
+    pendingBooking.status = "Paid (Demo)";
+
+    pendingBooking.paymentMethod = method;
+
+    pendingBooking.paymentReference = reference;
+
+    const bookings =
+        getData("greenchargeBookings");
+
+    bookings.push(pendingBooking);
+
+    saveData("greenchargeBookings", bookings);
+
+    document.getElementById("paymentMessage").textContent =
+        "Payment successful! Booking confirmed.";
+
+    document.getElementById("bookingMessage").textContent =
+        "Your booking has been confirmed!";
+
+    pendingBooking = null;
+
+    updateStats();
+
+    setTimeout(() => {
+
+        document.getElementById("paymentModal")
+        .classList.add("hidden");
+
+    }, 1500);
+
+});
+
+
+// CLOSE PAYMENT
+
+document.getElementById("closePayment")
+.onclick = function () {
+
+    document.getElementById("paymentModal")
+    .classList.add("hidden");
+
+};
+
+
+// ===============================
+// CUSTOMER LOGIN
+// ===============================
+
+document.getElementById("customerLoginBtn")
+.onclick = function () {
+
+    document.getElementById("loginModal")
+    .classList.remove("hidden");
+
+};
+
+document.getElementById("closeLogin")
+.onclick = function () {
+
+    document.getElementById("loginModal")
+    .classList.add("hidden");
+
+};
+
+document.getElementById("loginForm")
+.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    if (!email || password.length < 4) {
+
+        document.getElementById("loginMessage").textContent =
+            "Please enter valid login details.";
+
+        return;
+    }
+
+    sessionStorage.setItem(
+        "greenchargeCustomer",
+        email
+    );
+
+    document.getElementById("loginMessage").textContent =
+        "Login successful! Welcome " + email;
+
+    setTimeout(() => {
+
+        document.getElementById("loginModal")
+        .classList.add("hidden");
+
+    }, 1000);
+
+});
+
+
+// ===============================
+// CUSTOMER REVIEWS
+// ===============================
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+
+    return String(value).replace(/[&<>"']/g, function (char) {
+
+        return {
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        }[char];
+
+    });
+
 }
 
-// ===================================
-// CUSTOMER LOGIN
-// ===================================
+function renderReviews() {
 
-function openLogin() {
-    document.getElementById("loginModal").style.display = "flex";
+    const reviews =
+        getData("greenchargeReviews");
+
+    const box =
+        document.getElementById("reviewList");
+
+    box.innerHTML = reviews.map(review => `
+
+        <div class="review-card">
+
+            <h3>${escapeHTML(review.name)}</h3>
+
+            <div class="stars">
+
+                ${"★".repeat(review.rating)}
+
+                ${"☆".repeat(5 - review.rating)}
+
+            </div>
+
+            <p>${escapeHTML(review.text)}</p>
+
+        </div>
+
+    `).join("");
+
+    if (reviews.length === 0) {
+
+        box.innerHTML =
+            "<p>No reviews yet. Be the first to review!</p>";
+
+    }
+
+    document.getElementById("reviewCount").textContent =
+        reviews.length;
+
 }
 
-function closeLogin() {
-    document.getElementById("loginModal").style.display = "none";
+
+document.getElementById("reviewForm")
+.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const reviews =
+        getData("greenchargeReviews");
+
+    reviews.unshift({
+
+        id: Date.now(),
+
+        name:
+        document.getElementById("reviewName").value,
+
+        rating:
+        Number(document.getElementById("reviewRating").value),
+
+        text:
+        document.getElementById("reviewText").value,
+
+        date:
+        new Date().toISOString()
+
+    });
+
+    saveData("greenchargeReviews", reviews);
+
+    this.reset();
+
+    renderReviews();
+
+});
+
+
+// ===============================
+// DASHBOARD COUNTS
+// ===============================
+
+function updateStats() {
+
+    const bookings =
+        getData("greenchargeBookings");
+
+    const reviews =
+        getData("greenchargeReviews");
+
+    document.getElementById("bookingCount").textContent =
+        bookings.length;
+
+    document.getElementById("reviewCount").textContent =
+        reviews.length;
+
+    document.getElementById("stationCount").textContent =
+        stations.length;
+
 }
 
-const loginForm = document.getElementById("loginForm");
 
-if (loginForm) {
-    loginForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+// ===============================
+// START WEBSITE
+// ===============================
 
-        const name = document.getElementById("loginName").value.trim();
-        const phone = document.getElementById("loginPhone").value.trim();
+renderStations();
 
-        if (!/^[0-9]{10}$/.test(phone)) {
-            alert("Enter a valid 10-digit mobile number.");
-            return;
-        }
+initMap();
 
-        localStorage
+renderReviews();
+
+updateStats();
