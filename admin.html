@@ -1,256 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCharge | Admin Panel</title>
 
-<title>GreenCharge Admin Dashboard</title>
+    <meta name="description" content="GreenCharge EV Charging Network Admin Panel">
 
-<link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="admin-wrap">
-
-<!-- ADMIN LOGIN -->
-
-<section id="loginPanel" class="login-box">
-
-<h1>⚡ GreenCharge Admin</h1>
-
-<p>Sign in to manage your network</p>
-
-<form id="adminLogin">
-
-<label>
-Username
-<input
-type="text"
-id="adminUser"
-required
-autocomplete="username">
-</label>
-
-<label>
-Password
-<input
-type="password"
-id="adminPass"
-required
-autocomplete="current-password">
-</label>
-
-<button type="submit" class="btn">
-Login
-</button>
-
-<p id="loginError" class="error"></p>
-
-</form>
-
-<small>
-Demo Username: admin
-<br>
-Demo Password: admin123
-</small>
-
-<p>
-<a href="index.html">← Back to Website</a>
-</p>
-
-</section>
-
-
-<!-- ADMIN DASHBOARD -->
-
-<section id="dashboardPanel" class="dashboard hidden">
-
-<!-- SIDEBAR -->
-
-<aside>
-
-<h2>⚡ GreenCharge</h2>
-
-<p>ADMIN PANEL</p>
-
-<a href="#overview">Overview</a>
-
-<a href="#bookings">Bookings</a>
-
-<a href="#stations">Stations</a>
-
-<a href="#reviews">Customer Reviews</a>
-
-<button id="logoutBtn" class="btn">
-Logout
-</button>
-
-</aside>
-
-
-<!-- MAIN DASHBOARD -->
-
-<main>
-
-<div class="admin-head">
-
-<div>
-
-<p>ADMINISTRATION</p>
-
-<h1>Dashboard</h1>
-
-</div>
-
-<a href="index.html">
-View Website ↗
-</a>
-
-</div>
-
-
-<!-- DASHBOARD STATS -->
-
-<div class="admin-stats" id="overview">
-
-<div>
-
-<span>Total Bookings</span>
-
-<b id="aBookings">0</b>
-
-</div>
-
-<div>
-
-<span>Total Stations</span>
-
-<b id="aStations">0</b>
-
-</div>
-
-<div>
-
-<span>Customer Reviews</span>
-
-<b id="aReviews">0</b>
-
-</div>
-
-</div>
-
-
-<!-- BOOKINGS -->
-
-<section class="panel" id="bookings">
-
-<h2>Recent Bookings</h2>
-
-<div class="table-scroll">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Customer</th>
-
-<th>Station</th>
-
-<th>Date</th>
-
-<th>Amount</th>
-
-<th>Status</th>
-
-</tr>
-
-</thead>
-
-<tbody id="bookingRows">
-
-<tr>
-<td colspan="5">No bookings yet.</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</section>
-
-
-<!-- STATIONS -->
-
-<section class="panel" id="stations">
-
-<h2>Charging Stations</h2>
-
-<div id="adminStations" class="station-admin"></div>
-
-</section>
-
-
-<!-- REVIEWS -->
-
-<section class="panel" id="reviews">
-
-<h2>Customer Reviews</h2>
-
-<div class="table-scroll">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Name</th>
-
-<th>Rating</th>
-
-<th>Review</th>
-
-<th>Action</th>
-
-</tr>
-
-</thead>
-
-<tbody id="reviewRows">
-
-<tr>
-<td colspan="4">No reviews yet.</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</section>
-
-</main>
-
-</section>
-
-</div>
-
-
-<!-- IMPORTANT: script.js FIRST -->
-
-<script src="script.js"></script>
-
-<script src="admin.js"></script>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <h2>Green<span>Charge</span></h2>
+        </div>
+
+        <p class="sidebar-label">ADMIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="#stations" class="nav-link">
+                <span>🔌</span> Manage Stations
+            </a>
+
+            <a href="#bookings" class="nav-link">
+                <span>📅</span> Bookings
+            </a>
+
+            <a href="#users" class="nav-link">
+                <span>👥</span> Users
+            </a>
+
+            <a href="#reviews" class="nav-link">
+                <span>⭐</span> Customer Reviews
+            </a>
+
+            <a href="#reports" class="nav-link">
+                <span>📈</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="back-website">
+                ← Back to Website
+            </a>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to GreenCharge Management</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Check your charging network performance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">🔌</div>
+                    <div>
+                        <p>Total Stations</p>
+                        <h2 id="totalStations">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📅</div>
+                    <div>
+                        <p>Total Bookings</p>
+                        <h2 id="totalBookings">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">👥</div>
+                    <div>
+                        <p>Total Users</p>
+                        <h2 id="totalUsers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">⭐</div>
+                    <div>
+                        <p>Customer Reviews</p>
+                        <h2 id="totalReviews">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Recent Activity -->
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>Recent Bookings</h3>
+                    <a href="#bookings">View All</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Station</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentBookings">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    No bookings available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Manage Stations -->
+        <section id="stations" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Charging Stations</h2>
+                    <p>Add, update and manage charging stations.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <form id="stationForm" class="admin-form">
+
+                    <input type="hidden" id="stationId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="stationName">Station Name</label>
+                            <input type="text" id="stationName"
+                                   placeholder="Enter station name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stationLocation">Location</label>
+                            <input type="text" id="stationLocation"
+                                   placeholder="Enter location" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stationPrice">Price Per Unit (₹)</label>
+                            <input type="number" id="stationPrice"
+                                   placeholder="Enter price" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stationPower">Charging Power</label>
+                            <input type="text" id="stationPower"
+                                   placeholder="Example: 50 kW" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stationStatus">Status</label>
+                            <select id="stationStatus">
+                                <option value="Available">Available</option>
+                                <option value="Busy">Busy</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn" id="stationSubmitBtn">
+                            + Add Station
+                        </button>
+
+                        <button type="reset" class="secondary-btn" id="stationCancelBtn">
+                            Clear
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>All Charging Stations</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Station Name</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Power</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stationsTable">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    No stations available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Bookings -->
+        <section id="bookings" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Bookings</h2>
+                    <p>View customer charging bookings.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Station</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingsTable">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    No bookings available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Users -->
+        <section id="users" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Users</h2>
+                    <p>View registered GreenCharge customers.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Account Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="3" class="empty-message">
+                                    No users available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Customer Reviews -->
+        <section id="reviews" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Reviews</h2>
+                    <p>See feedback submitted by your customers.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+
+                <div class="review-summary">
+                    <div>
+                        <h2 id="adminAverageRating">0.0 ⭐</h2>
+                        <p>Average Customer Rating</p>
+                    </div>
+
+                    <div>
+                        <h2 id="adminReviewCount">0</h2>
+                        <p>Total Reviews</p>
+                    </div>
+                </div>
+
+                <div id="adminReviewsList" class="admin-reviews-list">
+                    <p class="empty-message">No customer reviews available.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Reports -->
+        <section id="reports" class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Reports</h2>
+                    <p>GreenCharge network summary.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="report-grid">
+
+                    <div class="report-item">
+                        <span>Total Stations</span>
+                        <strong id="reportStations">0</strong>
+                    </div>
+
+                    <div class="report-item">
+                        <span>Total Bookings</span>
+                        <strong id="reportBookings">0</strong>
+                    </div>
+
+                    <div class="report-item">
+                        <span>Total Users</span>
+                        <strong id="reportUsers">0</strong>
+                    </div>
+
+                    <div class="report-item">
+                        <span>Total Reviews</span>
+                        <strong id="reportReviews">0</strong>
+                    </div>
+
+                </div>
+
+                <button class="primary-btn" id="refreshReports">
+                    ↻ Refresh Reports
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+            <p>© 2026 GreenCharge | Admin Dashboard</p>
+            <a href="index.html">Visit Website</a>
+        </footer>
+
+    </main>
+
+
+    <!-- Toast -->
+    <div id="adminToast" class="admin-toast"></div>
+
+
+    <script src="admin.js"></script>
 
 </body>
-
 </html>
