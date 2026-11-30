@@ -1,1 +1,256 @@
 
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCharge | Admin Panel</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login" id="adminLogin">
+
+    <div class="login-box">
+
+        <div class="admin-logo">
+            <i class="fas fa-bolt"></i>
+            <h2>GreenCharge</h2>
+        </div>
+
+        <h3>Admin Login</h3>
+        <p>Login to manage your EV charging network.</p>
+
+        <form id="adminLoginForm">
+
+            <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input type="text" id="adminUsername"
+                       placeholder="Admin Username" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="adminPassword"
+                       placeholder="Password" required>
+            </div>
+
+            <button type="submit">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+        <p id="loginError"></p>
+
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Website
+        </a>
+
+        <small>Demo Login: admin / admin123</small>
+
+    </div>
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-panel" id="adminPanel" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <i class="fas fa-bolt"></i>
+            GreenCharge
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+
+            <a href="#bookings">
+                <i class="fas fa-calendar-check"></i> Bookings
+            </a>
+
+            <a href="#stations">
+                <i class="fas fa-charging-station"></i> Stations
+            </a>
+
+            <a href="#reviews">
+                <i class="fas fa-star"></i> Customer Reviews
+            </a>
+        </nav>
+
+        <button class="logout-btn" onclick="adminLogout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Welcome to GreenCharge Management</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="admin-section">
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Total Bookings</h3>
+                    <h1 id="totalBookings">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-charging-station"></i>
+                    <h3>Total Stations</h3>
+                    <h1 id="totalStations">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Total Reviews</h3>
+                    <h1 id="totalReviews">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Registered Customer</h3>
+                    <h1 id="totalCustomers">0</h1>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKINGS -->
+        <section id="bookings" class="admin-section">
+
+            <h2>Booking Management</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Station</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Vehicle</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable">
+                        <tr>
+                            <td colspan="10">No bookings available</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATIONS -->
+        <section id="stations" class="admin-section">
+
+            <h2>Charging Station Management</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Station Name</th>
+                            <th>City</th>
+                            <th>Address</th>
+                            <th>Charger</th>
+                            <th>Power</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stationTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- REVIEWS -->
+        <section id="reviews" class="admin-section">
+
+            <h2>Customer Reviews</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Rating</th>
+                            <th>Review</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reviewTable">
+                        <tr>
+                            <td colspan="5">No reviews available</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © 2026 GreenCharge Admin Panel | Created by Dhara & Samiksha
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="admin.js"></script>
+
+</body>
+</html>
+```
