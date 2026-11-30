@@ -1,466 +1,377 @@
-```css
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+/* =========================
+   BASIC SETTINGS
+========================= */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-:root {
-    --green: #00c878;
-    --dark: #071b18;
-    --white: #ffffff;
-    --light: #f4faf7;
-    --text: #263b35;
 }
 
 body {
-    background: var(--light);
-    color: var(--text);
+    font-family: Arial, sans-serif;
+    background: #f2f7f4;
+    color: #19392b;
 }
 
+.hidden {
+    display: none !important;
+}
+
+
 /* =========================
-   ADMIN LOGIN PAGE
+   ADMIN LOGIN
 ========================= */
 
-.admin-login {
+.admin-wrap {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #04120f, #123b2e);
 }
 
 .login-box {
-    width: 100%;
-    max-width: 420px;
+    width: min(92%, 420px);
+    margin: 8vh auto;
     background: white;
-    padding: 40px 35px;
+    padding: 35px;
     border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 15px 45px #0005;
+    box-shadow: 0 12px 45px #173a2518;
 }
 
-.admin-logo {
-    margin-bottom: 25px;
-}
-
-.admin-logo i {
-    font-size: 42px;
-    color: var(--green);
-}
-
-.admin-logo h2 {
-    color: var(--dark);
-    font-size: 26px;
-    margin-top: 8px;
-}
-
-.login-box h3 {
-    font-size: 24px;
-    color: var(--dark);
-    margin-bottom: 8px;
+.login-box h1 {
+    color: #07864b;
+    margin-bottom: 10px;
 }
 
 .login-box > p {
-    color: #82918a;
-    font-size: 13px;
+    color: #718078;
     margin-bottom: 25px;
 }
 
-.input-box {
-    display: flex;
-    align-items: center;
-    border: 1px solid #dce8e2;
-    border-radius: 9px;
-    padding: 0 14px;
-    margin-bottom: 17px;
+.login-box form {
+    display: grid;
+    gap: 15px;
 }
 
-.input-box i {
-    color: var(--green);
+.login-box label {
+    display: grid;
+    gap: 7px;
+    font-weight: bold;
 }
 
-.input-box input {
-    width: 100%;
-    border: none;
+.login-box input {
+    padding: 12px;
+    border: 1px solid #cbded2;
+    border-radius: 8px;
     outline: none;
-    padding: 14px;
-    font-size: 14px;
-}
-
-.login-box button {
-    width: 100%;
-    padding: 14px;
-    background: var(--green);
-    color: var(--dark);
     font-size: 15px;
-    font-weight: 700;
-    border: none;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: .3s;
 }
 
-.login-box button:hover {
-    background: var(--dark);
-    color: white;
-}
-
-#loginError {
-    color: red;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-.back-link {
-    display: block;
-    margin: 22px 0 15px;
-    color: var(--dark);
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.back-link:hover {
-    color: var(--green);
+.login-box input:focus {
+    border-color: #0c9b59;
 }
 
 .login-box small {
     display: block;
-    color: #888;
-    font-size: 11px;
-    margin-top: 15px;
+    color: #718078;
+    margin-top: 20px;
+    line-height: 1.8;
 }
+
+.login-box a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #087b48;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 14px;
+}
+
 
 /* =========================
-   ADMIN PANEL
+   BUTTON
 ========================= */
 
-.admin-panel {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 250px;
-    min-height: 100vh;
-    background: var(--dark);
-    padding: 25px 15px;
-    position: fixed;
-    left: 0;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-}
-
-.sidebar-logo {
-    color: var(--green);
-    font-size: 23px;
-    font-weight: 800;
-    padding: 10px;
-    margin-bottom: 35px;
-}
-
-.sidebar-logo i {
-    margin-right: 8px;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.sidebar nav a {
-    display: block;
-    padding: 14px;
-    color: #c8d8d0;
-    text-decoration: none;
+.btn {
+    border: 0;
     border-radius: 8px;
-    font-size: 14px;
-    transition: .3s;
-}
-
-.sidebar nav a i {
-    width: 25px;
-    color: var(--green);
-}
-
-.sidebar nav a:hover,
-.sidebar nav a.active {
-    background: #153b30;
-    color: var(--green);
-}
-
-.logout-btn {
-    margin-top: auto;
-    background: #c0392b;
+    background: #0c9b59;
     color: white;
-    border: none;
-    padding: 13px;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 12px 18px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.logout-btn:hover {
-    background: #a93226;
+.btn:hover {
+    background: #087744;
 }
 
-/* MAIN CONTENT */
 
-.admin-main {
-    width: calc(100% - 250px);
-    margin-left: 250px;
-    padding: 30px;
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
 }
 
-/* TOPBAR */
 
-.admin-topbar {
+/* =========================
+   SIDEBAR
+========================= */
+
+.dashboard aside {
+    background: #0d7045;
+    color: white;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dashboard aside h2 {
+    margin-bottom: 5px;
+}
+
+.dashboard aside p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.dashboard aside a {
+    color: white;
+    text-decoration: none;
+    padding: 9px 0;
+    transition: 0.3s;
+}
+
+.dashboard aside a:hover {
+    color: #a9f3c6;
+    padding-left: 5px;
+}
+
+.dashboard aside .btn {
+    margin-top: auto;
     background: white;
-    padding: 20px 25px;
-    border-radius: 12px;
+    color: #087744;
+}
+
+.dashboard aside .btn:hover {
+    background: #e1f8e9;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.dashboard main {
+    padding: 30px;
+    min-width: 0;
+}
+
+.admin-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 35px;
-    box-shadow: 0 3px 15px #00000008;
+    margin-bottom: 25px;
 }
 
-.admin-topbar h2 {
-    color: var(--dark);
-    font-size: 23px;
+.admin-head p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #0b9b58;
+    font-weight: bold;
 }
 
-.admin-topbar p {
-    color: #87968e;
-    font-size: 13px;
-    margin-top: 5px;
+.admin-head h1 {
+    margin: 5px 0;
+    font-size: 32px;
 }
 
-.admin-profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
+.admin-head a {
+    color: #087b48;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-.admin-profile i {
-    font-size: 30px;
-    color: var(--green);
-}
 
-/* SECTIONS */
+/* =========================
+   DASHBOARD STATS
+========================= */
 
-.admin-section {
-    margin-bottom: 40px;
-    scroll-margin-top: 25px;
-}
-
-.admin-section h2 {
-    font-size: 23px;
-    color: var(--dark);
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
     margin-bottom: 22px;
 }
 
-/* STATISTICS CARDS */
-
-.stats-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.stat-card {
+.admin-stats div {
     background: white;
-    padding: 25px 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px #00000008;
-    border-left: 4px solid var(--green);
-    transition: .3s;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 5px 22px #173a2510;
 }
 
-.stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px #00000010;
+.admin-stats span {
+    display: block;
+    color: #718078;
 }
 
-.stat-card i {
-    font-size: 28px;
-    color: var(--green);
-    margin-bottom: 15px;
+.admin-stats b {
+    display: block;
+    font-size: 30px;
+    margin-top: 12px;
+    color: #0b8c50;
 }
 
-.stat-card h3 {
-    font-size: 13px;
-    color: #84928a;
-    font-weight: 500;
+
+/* =========================
+   DASHBOARD PANELS
+========================= */
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    box-shadow: 0 5px 22px #173a2510;
+    margin: 18px 0;
 }
 
-.stat-card h1 {
-    color: var(--dark);
-    font-size: 32px;
-    margin-top: 10px;
+.panel h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #19392b;
 }
 
-/* TABLES */
 
-.table-container {
-    width: 100%;
+/* =========================
+   TABLE DESIGN
+========================= */
+
+.table-scroll {
     overflow-x: auto;
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 4px 15px #00000008;
 }
 
 table {
-    width: 100%;
-    min-width: 650px;
     border-collapse: collapse;
-    text-align: left;
+    width: 100%;
+    min-width: 600px;
 }
 
-thead {
-    background: #071b18;
-    color: white;
+th,
+td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e5eee8;
 }
 
 th {
-    padding: 15px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
+    color: #0b8c50;
+    background: #f5faf7;
 }
 
 td {
-    padding: 14px 15px;
-    border-bottom: 1px solid #edf2ef;
-    font-size: 13px;
+    color: #52675b;
 }
 
-tbody tr:hover {
-    background: #f4faf7;
+tr:hover {
+    background: #f8fcf9;
 }
 
-tbody tr:last-child td {
-    border-bottom: none;
+
+/* =========================
+   STATION ADMIN CARDS
+========================= */
+
+.station-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
 }
 
-/* ACTION BUTTONS */
-
-.delete-btn {
-    background: #e74c3c;
-    color: white;
-    padding: 7px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 12px;
+.station-admin div {
+    background: #eff8f2;
+    padding: 15px;
+    border-radius: 9px;
+    line-height: 1.7;
+    color: #52675b;
 }
 
-.delete-btn:hover {
-    background: #c0392b;
+.station-admin b {
+    display: block;
+    margin-bottom: 5px;
+    color: #087744;
 }
 
-.status-btn {
-    background: var(--green);
-    color: var(--dark);
-    padding: 7px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 12px;
+
+/* =========================
+   REVIEW DELETE BUTTON
+========================= */
+
+.delete-review {
+    background: #dc3545;
+    padding: 8px 12px;
 }
 
-/* FOOTER */
-
-.admin-footer {
-    text-align: center;
-    color: #84928a;
-    padding: 25px 10px;
-    font-size: 13px;
-    border-top: 1px solid #dce8e2;
+.delete-review:hover {
+    background: #b52a37;
 }
+
 
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
 
-@media (max-width: 1100px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 750px) {
-    .admin-panel {
-        display: block;
-    }
 
-    .sidebar {
-        position: relative;
-        width: 100%;
-        min-height: auto;
-        padding: 15px;
-    }
-
-    .sidebar-logo {
-        margin-bottom: 15px;
-    }
-
-    .sidebar nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .logout-btn {
-        margin-top: 20px;
-    }
-
-    .admin-main {
-        width: 100%;
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    .admin-topbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .stats-container {
+    .dashboard {
         grid-template-columns: 1fr;
     }
+
+    .dashboard aside {
+        gap: 12px;
+    }
+
+    .dashboard aside .btn {
+        margin-top: 0;
+    }
+
+    .dashboard main {
+        padding: 18px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-head {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
 }
 
 @media (max-width: 450px) {
+
     .login-box {
-        padding: 30px 20px;
+        padding: 23px;
     }
 
-    .sidebar nav {
-        grid-template-columns: 1fr;
+    .admin-head h1 {
+        font-size: 26px;
     }
 
-    .admin-topbar h2 {
-        font-size: 19px;
+    .panel {
+        padding: 15px;
     }
 
-    .admin-section h2 {
-        font-size: 20px;
-    }
-
-    .table-container {
-        padding: 10px;
-    }
 }
-```
