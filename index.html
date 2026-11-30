@@ -1,199 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenCharge | EV Charging Network</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <title>GreenCharge | EV Charging Network</title>
+    <meta name="description" content="GreenCharge - Find, book and pay for EV charging stations.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="topbar">
-<a class="brand" href="#home">⚡ GreenCharge</a>
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-container">
+        <a href="#home" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+            <span>Green<span>Charge</span></span>
+        </a>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#stations">Stations</a>
-<a href="#map-section">Map</a>
-<a href="#booking">Booking</a>
-<a href="#reviews">Reviews</a>
-<a href="admin.html">Admin Login</a>
-</nav>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#stations">Stations</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#booking">Booking</a>
+            <a href="#payment">Payment</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#emergency">Emergency</a>
+            <a href="admin.html">Admin</a>
+        </nav>
 
-<button class="btn btn-outline" id="customerLoginBtn">Customer Login</button>
+        <div class="nav-actions">
+            <button class="location-btn" onclick="getLiveLocation()">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                <span>Live Location</span>
+            </button>
+
+            <button class="login-btn" id="loginNavBtn" onclick="openLogin()">Login</button>
+
+            <button class="menu-btn" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
 </header>
 
-<main>
-
+<!-- HERO -->
 <section class="hero" id="home">
-<div>
-<p class="eyebrow">DRIVE CLEAN. CHARGE SMART.</p>
-<h1>Power your journey<br><span>with GreenCharge.</span></h1>
-<p>Find nearby EV charging stations, reserve a charger and pay with ease.</p>
-<a class="btn" href="#stations">Find a Station</a>
-</div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle-check"></i>
+                Smart EV Charging Network
+            </div>
 
-<div class="hero-card">
-<div class="bolt">⚡</div>
-<h3>Charge. Go. Repeat.</h3>
-<p>Simple EV charging for your everyday journey.</p>
-</div>
+            <h1>Charge Your EV. <span>Drive Smarter.</span></h1>
+
+            <p>
+                Find nearby EV charging stations, check charger availability,
+                reserve a slot and manage your charging journey from one place.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="findNearbyStations()">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Find Charging Station
+                </button>
+
+                <button class="secondary-btn" onclick="scrollToSection('stations')">
+                    View Stations <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="hero-stats">
+                <div><strong id="heroStations">24+</strong><span>Stations</span></div>
+                <div><strong>150+</strong><span>Chargers</span></div>
+                <div><strong>10K+</strong><span>Users</span></div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="charging-circle">
+                <div class="charging-inner">
+                    <i class="fa-solid fa-bolt"></i>
+                    <strong>78%</strong>
+                    <small>Battery</small>
+                </div>
+            </div>
+
+            <div class="charging-info">
+                <span>Current Charging</span>
+                <h3>GreenCharge Hub</h3>
+                <div class="progress"><div style="width:78%"></div></div>
+                <div class="charge-row">
+                    <span><i class="fa-solid fa-bolt"></i> 42.5 kWh</span>
+                    <span>18 min left</span>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
+<!-- LOCATION -->
+<section class="location-section">
+    <div class="section-container">
+        <div class="location-box">
+            <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="location-text">
+                <small>Your Location</small>
+                <strong id="locationText">Location not detected</strong>
+            </div>
+            <button class="outline-btn" onclick="getLiveLocation()">
+                <i class="fa-solid fa-crosshairs"></i> Detect Location
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- STATIONS -->
 <section class="section" id="stations">
-<div class="section-head">
-<div>
-<p class="eyebrow">OUR NETWORK</p>
-<h2>Charging Stations</h2>
-</div>
-<input id="stationSearch" class="search" placeholder="Search station...">
-</div>
-<div id="stationList" class="station-grid"></div>
+    <div class="section-container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">CHARGING NETWORK</span>
+                <h2>Find a Charging Station</h2>
+                <p>Discover available EV chargers near you.</p>
+            </div>
+
+            <button class="outline-btn" onclick="findNearbyStations()">
+                <i class="fa-solid fa-location-crosshairs"></i> Nearby Me
+            </button>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all" onclick="filterStations('all', this)">All</button>
+            <button class="filter" data-filter="available" onclick="filterStations('available', this)">Available</button>
+            <button class="filter" data-filter="fast" onclick="filterStations('fast', this)">Fast Charging</button>
+            <button class="filter" data-filter="free" onclick="filterStations('free', this)">Low Price</button>
+        </div>
+
+        <div class="station-layout">
+            <div class="station-list" id="stationList"></div>
+
+            <div class="map-wrapper">
+                <div id="map"></div>
+                <div class="map-overlay">
+                    <button onclick="locateOnMap()"><i class="fa-solid fa-crosshairs"></i></button>
+                    <button onclick="zoomMap(1)"><i class="fa-solid fa-plus"></i></button>
+                    <button onclick="zoomMap(-1)"><i class="fa-solid fa-minus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section class="section map-wrap" id="map-section">
-<p class="eyebrow">FIND US</p>
-<h2>Stations Near You</h2>
-<div id="map"></div>
+<!-- DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+    <div class="section-container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MY DASHBOARD</span>
+                <h2>Charging Overview</h2>
+                <p>Track your EV charging activity.</p>
+            </div>
+
+            <button class="outline-btn" onclick="refreshDashboard()">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-bolt"></i></div>
+                <div><span>Total Energy</span><h3 id="totalEnergy">126.8 kWh</h3><small class="positive">+12.4% this month</small></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-wallet"></i></div>
+                <div><span>Total Spent</span><h3 id="totalSpent">₹1,482</h3><small>Current month</small></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
+                <div><span>Bookings</span><h3 id="bookingCount">8</h3><small>Completed sessions</small></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-leaf"></i></div>
+                <div><span>CO₂ Saved</span><h3 id="co2Saved">42.6 kg</h3><small>Environmental impact</small></div>
+            </div>
+        </div>
+
+        <div class="dashboard-panels">
+            <div class="panel">
+                <div class="panel-header"><h3>Weekly Charging</h3><span>This Week</span></div>
+
+                <div class="chart">
+                    <div class="bar-item"><div class="bar" style="height:45%"></div><span>Mon</span></div>
+                    <div class="bar-item"><div class="bar" style="height:70%"></div><span>Tue</span></div>
+                    <div class="bar-item"><div class="bar" style="height:55%"></div><span>Wed</span></div>
+                    <div class="bar-item"><div class="bar" style="height:85%"></div><span>Thu</span></div>
+                    <div class="bar-item"><div class="bar" style="height:65%"></div><span>Fri</span></div>
+                    <div class="bar-item"><div class="bar" style="height:90%"></div><span>Sat</span></div>
+                    <div class="bar-item"><div class="bar" style="height:40%"></div><span>Sun</span></div>
+                </div>
+            </div>
+
+            <div class="panel battery-panel">
+                <div class="panel-header"><h3>Vehicle Battery</h3><span>EV-01</span></div>
+                <div class="battery">
+                    <div class="battery-body"><div class="battery-level"></div></div>
+                    <div class="battery-tip"></div>
+                </div>
+                <div class="battery-value">78%</div>
+                <p>Estimated range: <strong>284 km</strong></p>
+            </div>
+        </div>
+
+        <div class="panel booking-history">
+            <div class="panel-header">
+                <h3>Recent Bookings</h3>
+                <button onclick="showAllBookings()">View All</button>
+            </div>
+            <div id="bookingHistory"></div>
+        </div>
+    </div>
 </section>
 
+<!-- BOOKING -->
 <section class="section" id="booking">
-<p class="eyebrow">RESERVE YOUR SLOT</p>
-<h2>Book a Charging Session</h2>
+    <div class="section-container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">RESERVE A CHARGER</span>
+                <h2>Book Your Charging Slot</h2>
+                <p>Reserve a charger before you arrive.</p>
+            </div>
+        </div>
 
-<form id="bookingForm" class="form-card">
+        <div class="booking-wrapper">
+            <form class="booking-form" onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Charging Station</label>
+                        <select id="bookingStation" required>
+                            <option value="">Select Station</option>
+                        </select>
+                    </div>
 
-<label>Your name
-<input id="bookName" required>
-</label>
+                    <div class="form-group">
+                        <label>Charger Type</label>
+                        <select id="chargerType" required>
+                            <option value="">Select Type</option>
+                            <option value="AC">AC Charger</option>
+                            <option value="DC Fast">DC Fast Charger</option>
+                            <option value="Ultra Fast">Ultra Fast Charger</option>
+                        </select>
+                    </div>
+                </div>
 
-<label>Email
-<input id="bookEmail" type="email" required>
-</label>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
 
-<label>Select station
-<select id="bookStation" required></select>
-</label>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="bookingTime" required>
+                    </div>
+                </div>
 
-<label>Date and time
-<input id="bookDate" type="datetime-local" required>
-</label>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <select id="duration">
+                        <option value="30">30 Minutes</option>
+                        <option value="60">1 Hour</option>
+                        <option value="90">1.5 Hours</option>
+                        <option value="120">2 Hours</option>
+                    </select>
+                </div>
 
-<label>Duration
-<select id="bookDuration">
-<option value="1">1 hour</option>
-<option value="2">2 hours</option>
-<option value="3">3 hours</option>
-</select>
-</label>
+                <div class="booking-summary">
+                    <div><span>Estimated Price</span><strong id="estimatedPrice">₹0</strong></div>
+                </div>
 
-<button class="btn">Continue to Payment</button>
-<p id="bookingMessage" class="message"></p>
+                <button class="primary-btn full-btn" type="submit">
+                    <i class="fa-solid fa-calendar-check"></i> Confirm Booking
+                </button>
+            </form>
 
-</form>
+            <div class="booking-info">
+                <div class="info-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Easy & Secure Booking</h3>
+                <p>Select a station, choose your time and reserve your charger in seconds.</p>
+
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Real-time availability</li>
+                    <li><i class="fa-solid fa-check"></i> Instant confirmation</li>
+                    <li><i class="fa-solid fa-check"></i> Easy cancellation</li>
+                    <li><i class="fa-solid fa-check"></i> Secure payment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </section>
-
-<section class="section" id="reviews">
-<p class="eyebrow">CUSTOMER FEEDBACK</p>
-<h2>Customer Reviews</h2>
-
-<form id="reviewForm" class="form-card">
-
-<label>Your name
-<input id="reviewName" required>
-</label>
-
-<label>Rating
-<select id="reviewRating">
-<option value="5">★★★★★ Excellent</option>
-<option value="4">★★★★ Very Good</option>
-<option value="3">★★★ Good</option>
-<option value="2">★★ Fair</option>
-<option value="1">★ Poor</option>
-</select>
-</label>
-
-<label>Your review
-<textarea id="reviewText" required></textarea>
-</label>
-
-<button class="btn">Submit Review</button>
-</form>
-
-<div id="reviewList" class="review-grid"></div>
-</section>
-
-<section class="section stats">
-<div><strong id="stationCount">0</strong><span>Stations</span></div>
-<div><strong id="bookingCount">0</strong><span>Bookings</span></div>
-<div><strong id="reviewCount">0</strong><span>Reviews</span></div>
-</section>
-
-</main>
-
-<footer>
-© 2026 GreenCharge. All rights reserved.
-<a href="admin.html">Admin Portal</a>
-</footer>
-
-<!-- CUSTOMER LOGIN -->
-
-<div class="modal hidden" id="loginModal">
-<div class="modal-box">
-<button class="close" id="closeLogin">×</button>
-<h2>Customer Login</h2>
-
-<form id="loginForm">
-<label>Email
-<input id="loginEmail" type="email" required>
-</label>
-
-<label>Password
-<input id="loginPassword" type="password" required minlength="4">
-</label>
-
-<button class="btn">Login</button>
-<p id="loginMessage" class="message"></p>
-</form>
-
-</div>
-</div>
 
 <!-- PAYMENT -->
+<section class="section payment-section" id="payment">
+    <div class="section-container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PAYMENT</span>
+                <h2>Pay For Charging</h2>
+                <p>Choose your preferred payment method.</p>
+            </div>
+        </div>
 
-<div class="modal hidden" id="paymentModal">
-<div class="modal-box">
-<button class="close" id="closePayment">×</button>
-<h2>Payment</h2>
+        <div class="payment-wrapper">
+            <div class="payment-card">
+                <div class="payment-tabs">
+                    <button class="payment-tab active" onclick="selectPayment('upi', this)">
+                        <i class="fa-solid fa-qrcode"></i> UPI / QR
+                    </button>
+                    <button class="payment-tab" onclick="selectPayment('card', this)">
+                        <i class="fa-solid fa-credit-card"></i> Card
+                    </button>
+                </div>
 
-<p id="paymentSummary"></p>
+                <div id="upiPayment">
+                    <div class="qr-code" id="paymentQr" role="img" aria-label="UPI payment QR code"></div>
+                    <p class="qr-text" id="qrStatus" aria-live="polite">Scan with a UPI app and verify payment details.</p>
 
-<form id="paymentForm">
+                    <div class="upi-id">
+                        <label for="merchantUpiId">Receiver UPI ID</label>
+                        <div class="upi-entry">
+                            <input id="merchantUpiId" type="text" value="greencharge@upi" autocomplete="off" spellcheck="false">
+                            <button type="button" onclick="copyUPI()" aria-label="Copy receiver UPI ID">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-<label>Payment Method
-<select id="paymentMethod">
-<option>UPI</option>
-<option>Card</option>
-<option>Net Banking</option>
-</select>
-</label>
+                <div id="cardPayment" class="hidden">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
 
-<label>UPI ID / Payment Reference
-<input id="paymentReference" required>
-</label>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="password" id="cardCVV" placeholder="***" maxlength="3">
+                        </div>
+                    </div>
+                </div>
 
-<button class="btn">Pay & Confirm Booking</button>
+                <div class="amount-box">
+                    <span>Amount</span>
+                    <strong id="paymentAmount">₹500</strong>
+                </div>
 
-<p id="paymentMessage" class="message"></p>
-</form>
+                <button class="primary-btn full-btn" id="paymentAction" type="button" onclick="makePayment()">
+                    <i class="fa-solid fa-lock"></i>
+                    <span id="paymentActionText">Open UPI App</span>
+                </button>
+            </div>
 
+            <div class="payment-side">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Secure Payments</h3>
+                <p>Your payment information is protected. This website uses a demo payment system.</p>
+                <div class="payment-methods">
+                    <span>UPI</span><span>VISA</span><span>Mastercard</span><span>RuPay</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMER REVIEWS - NEW FEATURE -->
+<section class="section" id="reviews">
+    <div class="section-container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">CUSTOMER FEEDBACK</span>
+                <h2>What Our Customers Say</h2>
+                <p>Share your experience with GreenCharge.</p>
+            </div>
+        </div>
+
+        <div class="reviews-wrapper">
+            <form class="review-form" id="reviewForm">
+                <h3>Write a Review</h3>
+
+                <div class="form-group">
+                    <label for="reviewName">Your Name</label>
+                    <input type="text" id="reviewName" placeholder="Enter your name" maxlength="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="review-stars" id="reviewStars">
+                        <button type="button" data-rating="1" aria-label="1 star">★</button>
+                        <button type="button" data-rating="2" aria-label="2 stars">★</button>
+                        <button type="button" data-rating="3" aria-label="3 stars">★</button>
+                        <button type="button" data-rating="4" aria-label="4 stars">★</button>
+                        <button type="button" data-rating="5" aria-label="5 stars">★</button>
+                    </div>
+                    <input type="hidden" id="reviewRating" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewMessage">Your Review</label>
+                    <textarea id="reviewMessage" rows="4" maxlength="500" placeholder="Write your experience..." required></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn full-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+
+            <div class="reviews-display">
+                <div class="reviews-summary">
+                    <h3>Customer Reviews</h3>
+                    <strong id="averageRating">0.0 / 5</strong>
+                    <span id="reviewCount">0 Reviews</span>
+                </div>
+
+                <div id="reviewsList" class="reviews-list">
+                    <p>No reviews yet. Be the first to review GreenCharge!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EMERGENCY -->
+<section class="section emergency-section" id="emergency">
+    <div class="section-container">
+        <div class="emergency-card">
+            <div class="emergency-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+
+            <div class="emergency-content">
+                <span>24/7 EMERGENCY SUPPORT</span>
+                <h2>Need Immediate Help?</h2>
+                <p>If you're facing an emergency while charging, contact emergency services or share your location.</p>
+
+                <div class="emergency-buttons">
+                    <button class="danger-btn" onclick="callEmergency()">
+                        <i class="fa-solid fa-phone"></i> Call Emergency
+                    </button>
+
+                    <button class="light-danger-btn" onclick="sendEmergencyLocation()">
+                        <i class="fa-solid fa-location-dot"></i> Send My Location
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+                <span>Green<span>Charge</span></span>
+            </a>
+
+            <p>Powering a cleaner and smarter future through EV charging.</p>
+        </div>
+
+        <div class="footer-links">
+            <div>
+                <h4>Platform</h4>
+                <a href="#stations">Stations</a>
+                <a href="#booking">Booking</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+
+            <div>
+                <h4>Support</h4>
+                <a href="#emergency">Emergency</a>
+                <a href="#" onclick="showToast('Help Center coming soon'); return false;">Help Center</a>
+                <a href="#" onclick="showToast('Contact support: support@greencharge.demo'); return false;">Contact</a>
+                <a href="admin.html">Admin Panel</a>
+            </div>
+        </div>
+
+        <div class="footer-credit">
+            <span class="footer-credit-icon"><i class="fa-solid fa-bolt"></i></span>
+            <p><span>Created by</span><strong>Dhara &amp; Samiksha</strong></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 GreenCharge. All rights reserved.</span>
+        <span>Made for a greener future 🌱</span>
+    </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <button class="close-modal" onclick="closeModal('loginModal')">×</button>
+        <div class="modal-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h2>Welcome Back</h2>
+        <p>Login to your GreenCharge account.</p>
+
+        <form onsubmit="loginUser(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+            </div>
+
+            <button class="primary-btn full-btn">Login</button>
+        </form>
+
+        <p class="switch-text">
+            Don't have an account?
+            <button onclick="switchToSignup()">Sign Up</button>
+        </p>
+    </div>
 </div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+    <div class="modal-box">
+        <button class="close-modal" onclick="closeModal('signupModal')">×</button>
+        <div class="modal-icon"><i class="fa-solid fa-user-plus"></i></div>
+        <h2>Create Account</h2>
+        <p>Join the GreenCharge network.</p>
+
+        <form onsubmit="signupUser(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" placeholder="Your Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="Create password" minlength="6" required>
+            </div>
+
+            <button class="primary-btn full-btn">Create Account</button>
+        </form>
+
+        <p class="switch-text">
+            Already have an account?
+            <button onclick="switchToLogin()">Login</button>
+        </p>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Success</span>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 
 </body>
