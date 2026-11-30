@@ -1,396 +1,237 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>VOLROT | EV Charging Network</title>
-
-    <!-- Leaflet Map CSS -->
-    <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-    <!-- Main CSS -->
+    <title>GreenCharge | EV Charging Network</title>
     <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
 <body>
 
-<div class="dashboard">
+<header class="header">
+    <a href="#home" class="logo">
+        <i class="fas fa-bolt"></i> GreenCharge
+    </a>
 
-    <!-- SIDEBAR -->
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#stations">Stations</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#booking">Booking</a>
+        <a href="#reviews">Reviews</a>
+        <a href="admin.html">Admin Login</a>
+    </nav>
 
-    <aside class="sidebar">
+    <button class="login-btn" onclick="openLogin()">Login</button>
+</header>
 
-        <div class="logo">
-            <span>⚡</span> VOLROT
+<!-- HOME -->
+<section class="home" id="home">
+    <div class="home-content">
+        <h1>Power Your Journey With <span>Green Energy</span></h1>
+        <p>Find EV charging stations, book your charging slot and enjoy a smarter driving experience.</p>
+
+        <a href="#stations" class="btn">Find Charging Stations</a>
+        <a href="#booking" class="btn">Book Now</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why Choose GreenCharge?</h2>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Nearby Stations</h3>
+            <p>Find EV charging stations near your location.</p>
         </div>
 
-        <p class="menu-title">MENU</p>
-
-        <nav>
-
-            <a href="#home" class="active">▦ Dashboard</a>
-
-            <a href="#stations">📍 Stations</a>
-
-            <a href="#bookings">📅 My Bookings</a>
-
-            <a href="#cars">🚗 My Cars</a>
-
-            <a href="#reviews">⭐ Reviews</a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="#account">⚙ Account</a>
-
-            <a href="#help">❓ Help Center</a>
-
-            <div class="sidebar-brand">
-                <h3>VOLROT</h3>
-                <p>Drive Electric. Drive Smart.</p>
-            </div>
-
+        <div class="feature-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>Easy Booking</h3>
+            <p>Book your charging slot in advance.</p>
         </div>
 
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
-
-    <main class="main-content" id="home">
-
-        <!-- HEADER -->
-
-        <header class="topbar">
-
-            <div>
-                <h2>EV Charging Dashboard</h2>
-                <p>Welcome to your electric journey.</p>
-            </div>
-
-            <div class="profile">
-
-                <span>🔔</span>
-
-                <div class="profile-icon">V</div>
-
-                <div>
-                    <h4>Guest User</h4>
-                    <small>EV Member</small>
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <!-- SEARCH SECTION -->
-
-        <section class="welcome">
-
-            <div>
-                <h1>Find Your <span>Charging Station.</span></h1>
-
-                <p>
-                    Discover EV charging stations across Gujarat.
-                </p>
-            </div>
-
-            <div class="search-box">
-
-                <select id="citySelect">
-
-                    <option value="Ahmedabad">Ahmedabad</option>
-
-                    <option value="Vadodara">Vadodara</option>
-
-                    <option value="Surat">Surat</option>
-
-                    <option value="Rajkot">Rajkot</option>
-
-                </select>
-
-                <button id="searchBtn">Search Stations</button>
-
-            </div>
-
-        </section>
-
-
-        <!-- STATISTICS -->
-
-        <section class="stats">
-
-            <div class="stat-card">
-
-                <span>📍</span>
-
-                <h2 id="stationCount">0</h2>
-
-                <p>Stations Found</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <span>⚡</span>
-
-                <h2>AC / DC</h2>
-
-                <p>Charging Types</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <span>🏙️</span>
-
-                <h2>04</h2>
-
-                <p>Available Cities</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <span>🌱</span>
-
-                <h2>100%</h2>
-
-                <p>Electric Future</p>
-
-            </div>
-
-        </section>
-
-
-        <!-- MAP AND STATION DETAILS -->
-
-        <section class="map-section" id="stations">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Charging Station Map</h2>
-
-                    <p>Explore nearby charging locations.</p>
-                </div>
-
-                <button id="locationBtn">
-                    📍 My Location
-                </button>
-
-            </div>
-
-
-            <div class="map-container">
-
-                <div id="map"></div>
-
-            </div>
-
-        </section>
-
-
-        <!-- STATION LIST -->
-
-        <section class="stations-section">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Nearby Stations</h2>
-
-                    <p id="selectedCity">
-                        Charging stations in Ahmedabad
-                    </p>
-                </div>
-
-            </div>
-
-            <div id="stationList" class="station-list">
-
-                <div class="loading">
-                    Loading charging stations...
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- MY BOOKINGS -->
-
-        <section class="content-section" id="bookings">
-
-            <div class="section-heading">
-                <div>
-                    <h2>My Bookings</h2>
-                    <p>Your charging reservations.</p>
-                </div>
-            </div>
-
-            <div id="bookingList" class="empty-card">
-
-                <span>📅</span>
-
-                <h3>No Bookings Yet</h3>
-
-                <p>Your confirmed bookings will appear here.</p>
-
-            </div>
-
-        </section>
-
-
-        <!-- MY CARS -->
-
-        <section class="content-section" id="cars">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>My Electric Cars</h2>
-                    <p>Manage your electric vehicle.</p>
-                </div>
-
-            </div>
-
-            <div class="car-card">
-
-                <div class="car-icon">🚗</div>
-
-                <div>
-                    <h3>My EV</h3>
-                    <p>Add your vehicle details when booking.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CUSTOMER REVIEWS -->
-
-        <section class="content-section" id="reviews">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Customer Reviews</h2>
-                    <p>Share your charging experience.</p>
-                </div>
-
-            </div>
-
-            <div class="review-box">
-
-                <h3>Write a Review</h3>
-
-                <input
-                    type="text"
-                    id="reviewName"
-                    placeholder="Your Name"
-                >
-
-                <select id="reviewRating">
-
-                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
-
-                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
-
-                    <option value="3">⭐⭐⭐ - Good</option>
-
-                    <option value="2">⭐⭐ - Average</option>
-
-                    <option value="1">⭐ - Poor</option>
-
-                </select>
-
-                <textarea
-                    id="reviewText"
-                    placeholder="Write your experience..."
-                ></textarea>
-
-                <button id="submitReview">
-                    Submit Review
-                </button>
-
-            </div>
-
-            <div id="reviewList" class="review-list"></div>
-
-        </section>
-
-
-        <!-- FOOTER -->
-
-        <footer>
-
-            <h2>⚡ VOLROT</h2>
-
-            <p>Drive Electric. Drive Smart.</p>
-
-            <p>© 2026 VOLROT. All Rights Reserved.</p>
-
-        </footer>
-
-    </main>
-
-</div>
-
-
-<!-- BOOKING MODAL -->
-
-<div id="bookingModal" class="modal">
-
-    <div class="modal-content">
-
-        <button id="closeModal" class="close-btn">✕</button>
-
-        <h2>Book Charging Slot</h2>
-
-        <p id="bookingStationName"></p>
-
-        <label>Select Date</label>
-
-        <input type="date" id="bookingDate">
-
-        <label>Select Time</label>
-
-        <input type="time" id="bookingTime">
-
-        <label>Charging Type</label>
-
-        <select id="chargerType">
-            <option value="AC">AC Charging</option>
-            <option value="DC">DC Fast Charging</option>
-        </select>
-
-        <button id="confirmBooking">
-            Confirm Booking
-        </button>
-
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Charging</h3>
+            <p>Access fast and convenient charging facilities.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Safe Payment</h3>
+            <p>Convenient payment options for customers.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATIONS -->
+<section class="stations" id="stations">
+    <h2>EV Charging Stations</h2>
+    <p>Find charging stations in different cities.</p>
+
+    <div class="station-search">
+        <input type="text" id="citySearch" placeholder="Search city or station">
+        <button onclick="searchStations()">Search</button>
     </div>
 
+    <div class="station-container" id="stationList"></div>
+
+    <h3>Charging Station Map</h3>
+    <div id="map" style="height:400px; width:100%; border-radius:12px;"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard" id="dashboard">
+    <h2>Customer Dashboard</h2>
+
+    <div class="dashboard-container">
+        <div class="dashboard-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>My Bookings</h3>
+            <p id="bookingCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <i class="fas fa-charging-station"></i>
+            <h3>Available Stations</h3>
+            <p id="availableCount">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <i class="fas fa-star"></i>
+            <h3>My Reviews</h3>
+            <p id="reviewCount">0</p>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+    <h2>Book Your Charging Slot</h2>
+
+    <form id="bookingForm">
+        <input type="text" id="customerName" placeholder="Your Name" required>
+        <input type="tel" id="customerPhone" placeholder="Mobile Number" required>
+
+        <select id="bookingCity" required>
+            <option value="">Select City</option>
+            <option>Ahmedabad</option>
+            <option>Rajkot</option>
+            <option>Surendranagar</option>
+            <option>Bhuj</option>
+            <option>Vadodara</option>
+            <option>Hyderabad</option>
+            <option>Surat</option>
+            <option>Jamnagar</option>
+        </select>
+
+        <select id="bookingStation" required>
+            <option value="">Select Station</option>
+        </select>
+
+        <input type="date" id="bookingDate" required>
+        <input type="time" id="bookingTime" required>
+
+        <select id="vehicleType" required>
+            <option value="">Select Vehicle</option>
+            <option>Electric Car</option>
+            <option>Electric Scooter</option>
+            <option>Electric Bike</option>
+        </select>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <div id="bookingMessage"></div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment" id="payment">
+    <h2>Payment</h2>
+    <p>Choose your preferred payment method.</p>
+
+    <div class="payment-options">
+        <button onclick="payWithUPI()">Pay with UPI</button>
+        <button onclick="showQR()">Show QR Code</button>
+    </div>
+
+    <div id="qrContainer"></div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews" id="reviews">
+    <h2>Customer Reviews</h2>
+    <p>Share your experience with GreenCharge.</p>
+
+    <form id="reviewForm">
+        <input type="text" id="reviewName" placeholder="Your Name" required>
+
+        <select id="reviewRating" required>
+            <option value="">Select Rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Average</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <textarea id="reviewText" placeholder="Write your review..." required></textarea>
+
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <div id="reviewList"></div>
+</section>
+
+<!-- EMERGENCY -->
+<section class="emergency" id="emergency">
+    <h2>Emergency Assistance</h2>
+    <p>Need help with your EV charging?</p>
+
+    <a href="tel:1800123456" class="btn">
+        <i class="fas fa-phone"></i> Call Support
+    </a>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">&times;</span>
+
+        <h2>Customer Login</h2>
+
+        <form id="loginForm">
+            <input type="text" id="loginName" placeholder="Your Name" required>
+            <input type="tel" id="loginPhone" placeholder="Mobile Number" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
 </div>
 
+<!-- FOOTER -->
+<footer>
+    <h2>GreenCharge</h2>
+    <p>Smart EV Charging Network</p>
 
-<!-- LEAFLET MAP JS -->
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#stations">Stations</a>
+        <a href="#booking">Booking</a>
+        <a href="#reviews">Reviews</a>
+        <a href="admin.html">Admin Login</a>
+    </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- MAIN JAVASCRIPT -->
+    <p>© 2026 GreenCharge. All Rights Reserved.</p>
+    <p>Created by Dhara & Samiksha</p>
+</footer>
 
 <script src="script.js"></script>
 
 </body>
 </html>
+```
