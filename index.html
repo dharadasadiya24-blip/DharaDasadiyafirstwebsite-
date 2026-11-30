@@ -1,1 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>VOLROT | EV Charging Network</title>
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>⚡</span> VOLROT
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+
+            <a href="#home" class="active">▦ Dashboard</a>
+
+            <a href="#stations">📍 Stations</a>
+
+            <a href="#bookings">📅 My Bookings</a>
+
+            <a href="#cars">🚗 My Cars</a>
+
+            <a href="#reviews">⭐ Reviews</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#account">⚙ Account</a>
+
+            <a href="#help">❓ Help Center</a>
+
+            <div class="sidebar-brand">
+                <h3>VOLROT</h3>
+                <p>Drive Electric. Drive Smart.</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="home">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>EV Charging Dashboard</h2>
+                <p>Welcome to your electric journey.</p>
+            </div>
+
+            <div class="profile">
+
+                <span>🔔</span>
+
+                <div class="profile-icon">V</div>
+
+                <div>
+                    <h4>Guest User</h4>
+                    <small>EV Member</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH SECTION -->
+
+        <section class="welcome">
+
+            <div>
+                <h1>Find Your <span>Charging Station.</span></h1>
+
+                <p>
+                    Discover EV charging stations across Gujarat.
+                </p>
+            </div>
+
+            <div class="search-box">
+
+                <select id="citySelect">
+
+                    <option value="Ahmedabad">Ahmedabad</option>
+
+                    <option value="Vadodara">Vadodara</option>
+
+                    <option value="Surat">Surat</option>
+
+                    <option value="Rajkot">Rajkot</option>
+
+                </select>
+
+                <button id="searchBtn">Search Stations</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span>📍</span>
+
+                <h2 id="stationCount">0</h2>
+
+                <p>Stations Found</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>⚡</span>
+
+                <h2>AC / DC</h2>
+
+                <p>Charging Types</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>🏙️</span>
+
+                <h2>04</h2>
+
+                <p>Available Cities</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>🌱</span>
+
+                <h2>100%</h2>
+
+                <p>Electric Future</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAP AND STATION DETAILS -->
+
+        <section class="map-section" id="stations">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Charging Station Map</h2>
+
+                    <p>Explore nearby charging locations.</p>
+                </div>
+
+                <button id="locationBtn">
+                    📍 My Location
+                </button>
+
+            </div>
+
+
+            <div class="map-container">
+
+                <div id="map"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATION LIST -->
+
+        <section class="stations-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Nearby Stations</h2>
+
+                    <p id="selectedCity">
+                        Charging stations in Ahmedabad
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="stationList" class="station-list">
+
+                <div class="loading">
+                    Loading charging stations...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY BOOKINGS -->
+
+        <section class="content-section" id="bookings">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Bookings</h2>
+                    <p>Your charging reservations.</p>
+                </div>
+            </div>
+
+            <div id="bookingList" class="empty-card">
+
+                <span>📅</span>
+
+                <h3>No Bookings Yet</h3>
+
+                <p>Your confirmed bookings will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY CARS -->
+
+        <section class="content-section" id="cars">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Electric Cars</h2>
+                    <p>Manage your electric vehicle.</p>
+                </div>
+
+            </div>
+
+            <div class="car-card">
+
+                <div class="car-icon">🚗</div>
+
+                <div>
+                    <h3>My EV</h3>
+                    <p>Add your vehicle details when booking.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER REVIEWS -->
+
+        <section class="content-section" id="reviews">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Customer Reviews</h2>
+                    <p>Share your charging experience.</p>
+                </div>
+
+            </div>
+
+            <div class="review-box">
+
+                <h3>Write a Review</h3>
+
+                <input
+                    type="text"
+                    id="reviewName"
+                    placeholder="Your Name"
+                >
+
+                <select id="reviewRating">
+
+                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+
+                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+
+                    <option value="3">⭐⭐⭐ - Good</option>
+
+                    <option value="2">⭐⭐ - Average</option>
+
+                    <option value="1">⭐ - Poor</option>
+
+                </select>
+
+                <textarea
+                    id="reviewText"
+                    placeholder="Write your experience..."
+                ></textarea>
+
+                <button id="submitReview">
+                    Submit Review
+                </button>
+
+            </div>
+
+            <div id="reviewList" class="review-list"></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <h2>⚡ VOLROT</h2>
+
+            <p>Drive Electric. Drive Smart.</p>
+
+            <p>© 2026 VOLROT. All Rights Reserved.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- BOOKING MODAL -->
+
+<div id="bookingModal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeModal" class="close-btn">✕</button>
+
+        <h2>Book Charging Slot</h2>
+
+        <p id="bookingStationName"></p>
+
+        <label>Select Date</label>
+
+        <input type="date" id="bookingDate">
+
+        <label>Select Time</label>
+
+        <input type="time" id="bookingTime">
+
+        <label>Charging Type</label>
+
+        <select id="chargerType">
+            <option value="AC">AC Charging</option>
+            <option value="DC">DC Fast Charging</option>
+        </select>
+
+        <button id="confirmBooking">
+            Confirm Booking
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LEAFLET MAP JS -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
